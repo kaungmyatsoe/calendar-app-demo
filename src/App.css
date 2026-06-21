@@ -1,0 +1,122 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Container ── */
+.calendar-container {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 560px;
+}
+
+/* ── Header ── */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.month-year {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Grid wrapper ── */
+.calendar-grid-wrapper {
+  padding: 16px;
+}
+
+/* ── Grid ── */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+/* ── Day-of-week labels ── */
+.day-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  padding: 8px 0 6px;
+}
+
+/* ── Day cells ── */
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: default;
+  transition: background 0.12s;
+}
+
+.calendar-day:hover {
+  background: #f3f4f6;
+}
+
+.day-number {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+/* ── Filler days (adjacent months) ── */
+.calendar-day.other-month .day-number {
+  color: #d1d5db;
+}
+
+.calendar-day.other-month:hover {
+  background: transparent;
+}
+
+/* ── Today highlight ── */
+.calendar-day.today {
+  background: #4f46e5;
+}
+
+.calendar-day.today .day-number {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.calendar-day.today:hover {
+  background: #4338ca;
+}
